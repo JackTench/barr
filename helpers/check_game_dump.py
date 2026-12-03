@@ -35,8 +35,14 @@ def main() -> int:
     _ = parser.add_argument("file", help="file to check")
     args = parser.parse_args(namespace=Args())
 
-    # Get SHA1 of given game dump.
     try:
+        # Check byte order of given game dump.
+        magic = magic_of(args.file)
+        if magic != Z64_MAGIC:
+            order = WRONG_ORDERS.get(magic, "not a recognised N64 ROM")
+            print(f"WRONG FORMAT: {args.file} is {order}, header {magic.hex()}")
+            return 1
+        # Get SHA1 of given game dump.
         actual = sha1_of(args.file)
     except OSError as e:
         print(f"Error: {e}", file=sys.stderr)
