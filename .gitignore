@@ -9,4 +9,6 @@
 /build/
 
 # Tool cache.
+/.venv/
+__pycache__/
 .splache
