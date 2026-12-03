@@ -6,6 +6,13 @@ from typing import Final
 EXPECTED_SHA1: Final = "e5ab4d226c08d22f68a2edcc48870203e67454b8"
 CHUNK_SIZE: Final = 1024 * 1024
 
+# Constants for byte orders.
+Z64_MAGIC: Final = bytes.fromhex("80371240")
+WRONG_ORDERS: Final = {
+    bytes.fromhex("37804012"): "byteswapped (.v64)",
+    bytes.fromhex("40123780"): "little-endian (.n64)",
+}
+
 # CLI arguments (for parser).
 class Args(argparse.Namespace):
     file: str = ""
@@ -17,6 +24,11 @@ def sha1_of(path: str) -> str:
         while chunk := f.read(CHUNK_SIZE):
             digest.update(chunk)
     return digest.hexdigest()
+
+# Helper for getting "magic number" to determine byte orders.
+def magic_of(path: str) -> bytes:
+    with open(path, "rb") as f:
+        return f.read(4)
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Compare game dump against known good dump.")
