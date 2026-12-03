@@ -23,6 +23,19 @@ def main() -> int:
     _ = parser.add_argument("file", help="file to check")
     args = parser.parse_args(namespace=Args())
 
+    # Get SHA1 of given game dump.
+    try:
+        actual = sha1_of(args.file)
+    except OSError as e:
+        print(f"Error: {e}", file=sys.stderr)
+        return 2
+
+    # Compare against known good SHA1.
+    if actual == EXPECTED_SHA1:
+        print(f"OK: {args.file} matches")
+        return 0
+
+    print(f"MISMATCH: {args.file}\n expected: {EXPECTED_SHA1}\n actual: {actual}")
     return 1
 
 if __name__ == "__main__":
