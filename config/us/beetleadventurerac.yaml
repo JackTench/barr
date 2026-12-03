@@ -4,7 +4,7 @@ options:
   basename: beetleadventurerac
   target_path: baserom.z64
   elf_path: build/beetleadventurerac.elf
-  base_path: .
+  base_path: ../..
   platform: n64
   compiler: IDO
 
@@ -13,7 +13,7 @@ options:
   # build_path: build
   # create_asm_dependencies: True
 
-  ld_script_path: beetleadventurerac.ld
+  ld_script_path: build/beetleadventurerac.ld
   ld_dependencies: True
 
   find_file_boundaries: True
@@ -27,14 +27,12 @@ options:
   # auto_link_sections: [".data", ".rodata", ".bss"]
 
   symbol_addrs_path:
-    - symbol_addrs.txt
+    - config/us/symbol_addrs.txt
   reloc_addrs_path:
-    - reloc_addrs.txt
+    - config/us/reloc_addrs.txt
 
-  # undefined_funcs_auto_path: undefined_funcs_auto.txt
-  # undefined_syms_auto_path: undefined_syms_auto.txt
-
-  extensions_path: tools/splat_ext
+  undefined_funcs_auto_path: build/undefined_funcs_auto.txt
+  undefined_syms_auto_path: build/undefined_syms_auto.txt
 
   # string_encoding: ASCII
   # data_string_encoding: ASCII
