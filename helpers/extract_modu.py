@@ -196,9 +196,7 @@ def build_elf(module: Module) -> bytes:
 def sidecar(module: Module) -> str:
     info = {
         "name": module.name,
-        "id": mod">HHIIIIIHHHHHH",
-        ET_REL, EM_MIPS, 1, 0, 0, shoff, EF_MIPS_ARCH_2,
-        52, 0, 0, 40, len(sections) + 1, len(sections),ule.ident,
+        "id": module.ident,
         "rom": f"0x{module.rom:X}",
         "prefix": module.prefix,
         "entry": module.entry,
@@ -210,7 +208,7 @@ def sidecar(module: Module) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Extract MODU code modules as relocatable ELF objects.")
     _ = parser.add_argument("file", help="file to search (assets/237D0.bin)")
-    _ = parser.add_argument("out", "--out", default="assets/modules", help="output folder")
+    _ = parser.add_argument("-o", "--out", default="assets/modules", help="output folder")
     args = parser.parse_args(namespace=Args())
 
     try:
