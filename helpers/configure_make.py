@@ -7,7 +7,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 os.chdir(ROOT)
 
+BASENAME = "beetleadventurerac"
 BUILD = Path("build")
+CROSS = "mips64-elf-"
+
+LD_SCRIPT = BUILD / f"{BASENAME}.ld"
+MAP = BUILD / f"{BASENAME}.map"
+UNDEF_SYMS = BUILD / "undefined_syms_auto.txt"
+UNDEF_FUNCS = BUILD / "undefined_funcs_auto.txt"
 
 # Make build folder if it does not exist.
 if not os.path.exists(BUILD):
@@ -24,6 +31,12 @@ bin_files = sorted(Path("assets").rglob("*.bin"))
 # Makefile writer.
 lines: list[str] = []
 w = lines.append
+
+# WRITER: Variables.
+w(f"cross = {CROSS}")
+w("asflags = -EB -march=vr4300 -mabi=32 -G 0 -I include")
+w(f"ldflags = -T {UNDEF_SYMS} -T {UNDEF_FUNCS} -T {LD_SCRIPT} -Map {MAP} --no-check-sections")
+w("")
 
 _ = Path("build.ninja").write_text("\n".join(lines) + "\n")
 print("Wrote build.ninja file")
