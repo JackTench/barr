@@ -20,6 +20,9 @@ UNDEF_FUNCS = BUILD / "undefined_funcs_auto.txt"
 if not os.path.exists(BUILD):
     os.makedirs(BUILD)
 
+# Remove makefile to replace with new copy.
+Path("build.ninja").unlink(missing_ok=True)
+
 # asm/1050.s -> build/asm/1050.o (matches the paths in the .ld script)
 def obj_for(src: Path) -> Path:
     return BUILD / src.with_suffix(".0")
