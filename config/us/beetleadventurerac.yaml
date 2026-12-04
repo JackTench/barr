@@ -65,7 +65,9 @@ segments:
     bss_size: 0x10BA0
     subsegments:
       - [0x1050, asm]
-      - [0x1A930, data]
+      - [0x1A8E0, textbin, rspboot]
+      - [0x1A9B0, textbin, ucode]
+      - [0x20230, data]
       - { type: bss, vram: 0x80022BD0 }
 
   - type: bin
