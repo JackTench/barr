@@ -52,5 +52,20 @@ w("asflags = -EB -march=vr4300 -mabi=32 -G 0 -I include")
 w(f"ldflags = -T {UNDEF_SYMS} -T {UNDEF_FUNCS} -T {LD_SCRIPT} -Map {MAP} --no-check-sections")
 w("")
 
+# WRITER: Rules.
+# Add useful helpers to makefile.
+# Ninja runs commands from where build.ninja lives.
+# This path is relative to the root, not to helpers.
+w("rule check")
+w("  command = python3 helpers/check_game_dump.py $in")
+w("  description = CHECK $in")
+w("")
+# Re-configure makefile.
+w("rule configure")
+w("  command = python3 helpers/configure.py")
+w("  generator = 1")
+w("  description = CONFIGURE")
+w("")
+
 _ = Path("build.ninja").write_text("\n".join(lines) + "\n")
 print("Wrote build.ninja file")
