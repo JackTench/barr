@@ -15,6 +15,8 @@ BUILD = Path("build")
 CROSS = "mips64-elf-"
 
 LD_SCRIPT = BUILD / f"{BASENAME}.ld"
+ELF = BUILD / f"{BASENAME}.elf"
+ROM = BUILD / f"{BASENAME}.z64"
 MAP = BUILD / f"{BASENAME}.map"
 UNDEF_SYMS = BUILD / "undefined_syms_auto.txt"
 UNDEF_FUNCS = BUILD / "undefined_funcs_auto.txt"
@@ -90,12 +92,24 @@ objs: list[Path] = []
 for s in s_files:
     o = obj_for(s)
     objs.append(o)
+    # After "|" = implicit dependency: triggers a rebuild but isn't in $in
     w(f"build {o}: as {s} | include/macro.inc")
 for b in bin_files:
     o = obj_for(b)
     objs.append(o)
     w(f"build {o}: bin {b}")
 w("")
+# The .ld script names the objects, so they're implicit deps, not $in.
+# "| {MAP}" before the colon declares the map as an extra output.
+w(f"build {ELF} | {MAP}: ld | {' '.join(map(str, objs))} {LD_SCRIPT} {UNDEF_SYMS} {UNDEF_FUNCS}")
+w(f"build {ROM}: objcopy {ELF}")
+w(f"build check: check {ROM}")
+w("")
+
+# Regenerate build.ninja automatically when this script changes
+w("build build.ninja: configure | helpers/configure_make.py")
+w("")
+w("default check")
 
 _ = Path("build.ninja").write_text("\n".join(lines) + "\n")
 print("Wrote build.ninja file")
