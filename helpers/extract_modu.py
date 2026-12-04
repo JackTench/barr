@@ -69,6 +69,19 @@ def parse_module(data: bytes, pos: int, size: int) -> Module:
         relocs=[be32(rela, i * 4) for i in range(count)],
     )
 
+# Helper for scanning for every MODU FORM in the blob.
+def find_modules(data: bytes) -> list[Module]:
+    modules: list[Module] = []
+    pos = 0
+    while (pos := data.find(b"FORM", pos)) != -1:
+        size = be32(data, pos + 4)
+        if data[pos + 8 : pos + 12] != b"MODU" or pos + 8 + size > len(data):
+            pos += 4
+            continue
+        modules.append(parse_module(data, pos, size))
+        pos += 8 + size
+    return modules
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Extract MODU code modules as relocatable ELF objects.")
     _ = parser.add_argument("file", help="file to search (assets/237D0.bin)")
