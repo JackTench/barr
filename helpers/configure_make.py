@@ -31,7 +31,9 @@ Path("build.ninja").unlink(missing_ok=True)
 
 # asm/1050.s -> build/asm/1050.o (matches the paths in the .ld script)
 def obj_for(src: Path) -> Path:
-    return BUILD / src.with_suffix(".0")
+    o = BUILD / src.with_suffix(".o")
+    print(f"Object lookup for {src} returned {o}")
+    return o
 
 # File discovery.
 s_files = sorted(Path("asm").rglob("*.s"))
@@ -81,6 +83,18 @@ w("rule configure")
 w("  command = python3 helpers/configure.py")
 w("  generator = 1")
 w("  description = CONFIGURE")
+w("")
+
+# WRITER: Build statements.
+objs: list[Path] = []
+for s in s_files:
+    o = obj_for(s)
+    objs.append(o)
+    w(f"build {o}: as {s} | include/macro.inc")
+for b in bin_files:
+    o = obj_for(b)
+    objs.append(o)
+    w(f"build {o}: bin {b}")
 w("")
 
 _ = Path("build.ninja").write_text("\n".join(lines) + "\n")
