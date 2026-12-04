@@ -12,6 +12,9 @@ from typing import Final
 # Used to report ROM addresses.
 ROM_BASE: Final = 0x237D0
 
+# Repo root, so default paths work wherever this is run from.
+ROOT: Final = Path(__file__).resolve().parent.parent
+
 # ELF constants (32-bit, big-endian, MIPS, relocatable).
 EM_MIPS: Final = 8
 ET_REL: Final = 1
@@ -34,8 +37,9 @@ RELOC_TYPE: Final = {0: R_MIPS_HI16, 1: R_MIPS_LO16, 2: R_MIPS_26, 5: R_MIPS_32,
 
 # CLI arguments (for parser).
 class Args(argparse.Namespace):
-    file: str = ""
-    out: str = ""
+    # Ignore warnings.
+    file: str # pyright: ignore[reportUninitializedInstanceVariable]
+    out: str # pyright: ignore[reportUninitializedInstanceVariable]
 
 # One MODU FORM, split into it's parts.
 @dataclass
@@ -207,8 +211,8 @@ def sidecar(module: Module) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Extract MODU code modules as relocatable ELF objects.")
-    _ = parser.add_argument("file", help="file to search (assets/237D0.bin)")
-    _ = parser.add_argument("-o", "--out", default="assets/modules", help="output folder")
+    _ = parser.add_argument("file", nargs="?", default=str(ROOT / "assets" / "237D0.bin"), help="file to search")
+    _ = parser.add_argument("-o", "--out", default=str(ROOT / "assets" / "modules"), help="output folder")
     args = parser.parse_args(namespace=Args())
 
     try:
