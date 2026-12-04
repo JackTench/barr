@@ -53,6 +53,22 @@ w(f"ldflags = -T {UNDEF_SYMS} -T {UNDEF_FUNCS} -T {LD_SCRIPT} -Map {MAP} --no-ch
 w("")
 
 # WRITER: Rules.
+w("rule as")
+w("  command = ${cross}as $asflags -o $out $in")
+w("  description = AS $in")
+w("")
+w("rule bin")
+w("  command = ${cross}objcopy -I binary -O elf32-bigmips -B mips $in $out")
+w("  description = BIN $in")
+w("")
+w("rule ld")
+w("  command = ${cross}ld $ldflags -o $out")
+w("  description = LD $out")
+w("")
+w("rule objcopy")
+w("  command = ${cross}objcopy -O binary $in $out")
+w("  description = ROM $out")
+w("")
 # Add useful helpers to makefile.
 # Ninja runs commands from where build.ninja lives.
 # This path is relative to the root, not to helpers.
