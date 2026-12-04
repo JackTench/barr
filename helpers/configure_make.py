@@ -3,9 +3,12 @@
 import os
 from pathlib import Path
 
+print("Configuring build system")
+
 # Always work from the repo's root, wherever this is run from.
 ROOT = Path(__file__).resolve().parent.parent
 os.chdir(ROOT)
+print(f"Working from {ROOT}")
 
 BASENAME = "beetleadventurerac"
 BUILD = Path("build")
@@ -18,7 +21,10 @@ UNDEF_FUNCS = BUILD / "undefined_funcs_auto.txt"
 
 # Make build folder if it does not exist.
 if not os.path.exists(BUILD):
+    print(f"Created build folder at {BUILD}")
     os.makedirs(BUILD)
+else:
+    print(f"Using existing build folder at {BUILD}")
 
 # Remove makefile to replace with new copy.
 Path("build.ninja").unlink(missing_ok=True)
@@ -33,7 +39,9 @@ bin_files = sorted(Path("assets").rglob("*.bin"))
 
 # Makefile writer.
 lines: list[str] = []
-w = lines.append
+def w(to_write: str):
+    print(f"Writing line: {to_write}")
+    lines.append(to_write)
 
 # WRITER: Variables.
 w(f"cross = {CROSS}")
