@@ -82,7 +82,7 @@ w("  description = CHECK $in")
 w("")
 # Re-configure makefile.
 w("rule configure")
-w("  command = python3 helpers/configure.py")
+w("  command = python3 helpers/configure_make.py")
 w("  generator = 1")
 w("  description = CONFIGURE")
 w("")
