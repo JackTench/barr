@@ -6,6 +6,9 @@
 /bin/
 
 # Build output.
+build.ninja
+/.ninja_log
+/.ninja_deps
 /build/
 
 # Tool cache.
