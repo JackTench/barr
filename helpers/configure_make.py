@@ -16,3 +16,10 @@ if not os.path.exists(BUILD):
 # asm/1050.s -> build/asm/1050.o (matches the paths in the .ld script)
 def obj_for(src: Path) -> Path:
     return BUILD / src.with_suffix(".0")
+
+# Makefile writer.
+lines: list[str] = []
+w = lines.append
+
+_ = Path("build.ninja").write_text("\n".join(lines) + "\n")
+print("Wrote build.ninja file")
