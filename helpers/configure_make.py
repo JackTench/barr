@@ -17,6 +17,10 @@ if not os.path.exists(BUILD):
 def obj_for(src: Path) -> Path:
     return BUILD / src.with_suffix(".0")
 
+# File discovery.
+s_files = sorted(Path("asm").rglob("*.s"))
+bin_files = sorted(Path("assets").rglob("*.bin"))
+
 # Makefile writer.
 lines: list[str] = []
 w = lines.append
