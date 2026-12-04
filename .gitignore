@@ -6,7 +6,12 @@
 /bin/
 
 # Build output.
+build.ninja
+/.ninja_log
+/.ninja_deps
 /build/
 
 # Tool cache.
+/.venv/
+__pycache__/
 .splache
