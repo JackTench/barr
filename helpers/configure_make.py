@@ -21,10 +21,10 @@ UNDEF_FUNCS = BUILD / "undefined_funcs_auto.txt"
 
 # Make build folder if it does not exist.
 if not os.path.exists(BUILD):
-    print(f"Created build folder at {BUILD}")
+    print(f"Created build folder at {ROOT}/{BUILD}")
     os.makedirs(BUILD)
 else:
-    print(f"Using existing build folder at {BUILD}")
+    print(f"Using existing build folder at {ROOT}/{BUILD}")
 
 # Remove makefile to replace with new copy.
 Path("build.ninja").unlink(missing_ok=True)
@@ -40,7 +40,10 @@ bin_files = sorted(Path("assets").rglob("*.bin"))
 # Makefile writer.
 lines: list[str] = []
 def w(to_write: str):
-    print(f"Writing line: {to_write}")
+    if to_write == "":
+        print("Writing blank line")
+    else:
+        print(f"Writing line: {to_write}")
     lines.append(to_write)
 
 # WRITER: Variables.
